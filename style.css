@@ -1,0 +1,76 @@
+/* Базові стилі */
+body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; margin: 0; padding: 20px; }
+.header { text-align: center; padding: 40px; background: #343a40; color: white; border-radius: 10px; margin-bottom: 20px; }
+.auth-links a { color: #ffc107; text-decoration: none; margin: 0 10px; }
+.cart-status { background: #495057; padding: 10px; border-radius: 5px; display: inline-block; }
+.btn-book { background: #17a2b8; color: white; padding: 10px; border-radius: 5px; text-decoration: none; margin-left: 10px; }
+
+/* Сітка меню */
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 20px; 
+    animation: fadeIn 0.8s ease-out; /* АНІМАЦІЯ ПОЯВИ */
+}
+
+/* Картки та їх анімація */
+.card { 
+    background: white; 
+    padding: 15px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    text-align: center; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* ПЛАВНІСТЬ */
+}
+
+.card:hover {
+    transform: translateY(-10px); /* ПІДЙОМ ПРИ НАВЕДЕННІ */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.price { color: #28a745; font-weight: bold; font-size: 1.2em; }
+.category { font-size: 0.8em; color: #6c757d; text-transform: uppercase; }
+
+/* Кнопки */
+.btn-add {
+    background: #28a745; 
+    color: white; 
+    padding: 10px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-add:hover { background: #218838; }
+.btn-add:active { transform: scale(0.9); }
+
+/* Ключові кадри анімації */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flash-message {
+    background: #28a745;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    animation: slideIn 0.5s ease-out, fadeOut 0.5s ease-in 3s forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+}

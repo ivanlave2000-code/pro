@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <div class="bg-stone-950 border border-stone-800 p-8 md:p-10 rounded shadow-2xl space-y-8">
+        <div class="text-center">
+            <p class="text-amber-500 tracking-widest uppercase text-xs mb-1">Резерв</p>
+            <h2 class="text-4xl font-serif">Забронювати столик</h2>
+            <div class="h-[1px] w-12 bg-amber-500/30 mx-auto mt-4"></div>
+        </div>
+
+        <form method="POST" class="space-y-6">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label class="text-xs uppercase tracking-widest text-stone-400">Номер столика</label>
+                    <select name="table_number" class="w-full bg-stone-900 border border-stone-800 rounded px-4 py-3 text-stone-200 focus:outline-none focus:border-amber-500 text-sm">
+                        {% for i in range(1, 11) %}
+                        <option value="{{ i }}">Столик №{{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs uppercase tracking-widest text-stone-400">Кількість гостей</label>
+                    <input type="number" name="guests" min="1" max="8" value="2" required
+                           class="w-full bg-stone-900 border border-stone-800 rounded px-4 py-3 text-stone-200 focus:outline-none focus:border-amber-500 text-sm">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label class="text-xs uppercase tracking-widest text-stone-400">Дата</label>
+                    <input type="date" name="booking_date" required
+                           class="w-full bg-stone-900 border border-stone-800 rounded px-4 py-3 text-stone-200 focus:outline-none focus:border-amber-500 text-sm">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs uppercase tracking-widest text-stone-400">Час</label>
+                    <input type="time" name="booking_time" required
+                           class="w-full bg-stone-900 border border-stone-800 rounded px-4 py-3 text-stone-200 focus:outline-none focus:border-amber-500 text-sm">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-amber-500 text-stone-950 tracking-wider uppercase text-xs py-3.5 rounded hover:bg-amber-400 transition font-medium cursor-pointer">
+                Підтвердити бронювання
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

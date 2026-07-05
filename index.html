@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+    <p class="text-amber-500 tracking-widest uppercase text-xs font-medium">Авторська кухня</p>
+    <h1 class="text-5xl md:text-6xl font-serif text-stone-100">Справжній смак життя</h1>
+    <div class="h-[1px] w-20 bg-amber-500/50 mx-auto my-6"></div>
+    <p class="text-stone-400 font-light leading-relaxed">
+        Оберіть витончені страви нашого шеф-кухаря з доставкою або забронюйте столик для ідеального вечора.
+    </p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+    {% for item in items %}
+    <div class="group flex flex-col sm:flex-row gap-6 items-start border-b border-stone-800/60 pb-8 transition-all">
+        
+        <div class="w-full sm:w-40 h-40 shrink-0 overflow-hidden rounded bg-stone-800 relative">
+            <img src="/static/{{ item.image or 'default.jpg' }}" 
+                 onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=60'"
+                 alt="{{ item.name }}" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        
+        <div class="flex flex-col justify-between h-full w-full space-y-3">
+            <div>
+                <a href="{{ url_for('dish_detail', dish_id=item.id) }}" class="group/link block">
+                    <div class="flex justify-between items-baseline gap-4">
+                        <h3 class="text-2xl font-serif text-stone-100 group-hover/link:text-amber-400 transition group-hover/link:underline decoration-amber-500/30 underline-offset-4">
+                            {{ item.name }}
+                        </h3>
+                        <span class="text-amber-400 font-serif text-lg font-medium whitespace-nowrap">
+                            {{ "%.2f"|format(item.price) }} ₴
+                        </span>
+                    </div>
+                </a>
+
+                {% if item.category %}
+                <div class="mt-2">
+                    <span class="text-[10px] tracking-widest uppercase bg-stone-800 text-stone-400 px-2 py-0.5 rounded">
+                        {{ item.category }}
+                    </span>
+                </div>
+                {% endif %}
+                
+                <p class="text-stone-400 text-sm font-light mt-2 line-clamp-2">
+                    {{ item.description }}
+                </p>
+            </div>
+
+<div class="flex items-center justify-between pt-4 border-t border-stone-900/40">
+                <a href="{{ url_for('dish_detail', dish_id=item.id) }}" 
+                   class="text-xs tracking-widest uppercase text-stone-400 hover:text-amber-400 transition underline underline-offset-4 decoration-stone-700 hover:decoration-amber-500/50">
+                    Детальніше
+                </a>
+
+                <form action="{{ url_for('add_to_cart', dish_id=item.id) }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="bg-stone-800 text-stone-200 hover:bg-amber-500 hover:text-stone-950 px-4 py-2 rounded text-xs tracking-widest uppercase transition cursor-pointer font-medium">
+                        В кошик &rarr;
+                    </button>
+                </form>
+            </div>
+
+            <form action="{{ url_for('add_to_cart', dish_id=item.id) }}" method="POST" class="pt-2">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="inline-flex items-center text-xs tracking-widest uppercase border-b border-amber-500/30 pb-1 text-amber-500 hover:text-amber-400 hover:border-amber-400 transition cursor-pointer">
+                    Додати до кошика &rarr;
+                </button>
+            </form>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

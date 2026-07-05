@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Успішне бронювання</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: #f8f9fa; 
+            margin: 0;
+        }
+        .success-card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            text-align: center;
+            max-width: 400px;
+        }
+        .icon { font-size: 50px; color: #28a745; margin-bottom: 20px; }
+        h2 { color: #333; margin-bottom: 10px; }
+        p { color: #666; line-height: 1.6; }
+        .btn-home { 
+            display: inline-block; 
+            margin-top: 25px; 
+            padding: 12px 25px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            transition: background 0.3s;
+        }
+        .btn-home:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="success-card">
+    <div class="icon">Check! ✅</div>
+    <h2>Готово!</h2>
+    <p>Ваш столик успішно заброньовано. Ми вже готуємося до вашого візиту та з нетерпінням чекаємо на вас!</p>
+    
+    <a href="{{ url_for('index') }}" class="btn-home">Повернутися до меню</a>
+</div>
+
+</body>
+</html>

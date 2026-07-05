@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-8">
+    <h1 class="text-4xl font-serif border-b border-stone-800 pb-4">Ваше замовлення</h1>
+
+    {% if items %}
+        <div class="space-y-4">
+            {% for item in items %}
+            <div class="flex justify-between items-center bg-stone-950/40 p-4 rounded border border-stone-800/50">
+                <div>
+                    <h3 class="text-lg font-serif">{{ item.name }}</h3>
+                    <p class="text-xs text-stone-500">{{ item.category }}</p>
+                </div>
+                <span class="font-serif text-amber-400">{{ "%.2f"|format(item.price) }} ₴</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="flex justify-between items-baseline pt-6 border-t border-stone-800">
+            <span class="text-stone-400 uppercase tracking-widest text-sm">Всього до сплати:</span>
+            <span class="text-3xl font-serif text-amber-400 font-semibold">{{ "%.2f"|format(total) }} ₴</span>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+            <form action="{{ url_for('clear_cart') }}" method="POST" class="w-1/2">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="w-full border border-stone-700 text-stone-400 hover:text-stone-200 hover:border-stone-500 text-xs tracking-wider uppercase py-3.5 rounded transition cursor-pointer">
+                    Очистити
+                </button>
+            </form>
+            <form action="{{ url_for('confirm_order') }}" method="POST" class="w-1/2">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="w-full bg-amber-500 text-stone-950 font-medium text-xs tracking-wider uppercase py-3.5 rounded hover:bg-amber-400 transition cursor-pointer">
+                    Підтвердити
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <div class="text-center py-16 space-y-4 bg-stone-950/20 rounded border border-dashed border-stone-800">
+            <p class="text-stone-500 font-light">Ваш кошик поки що порожній</p>
+            <a href="{{ url_for('index') }}" class="inline-block bg-stone-800 text-amber-400 text-xs uppercase tracking-widest px-6 py-3 rounded hover:bg-stone-700 transition">
+                Перейти до меню
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

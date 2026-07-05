@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto my-12 animate-fade-in">
+    <div class="bg-stone-950 border border-stone-800/80 p-8 md:p-10 rounded shadow-2xl space-y-8">
+        
+        <div class="text-center space-y-2">
+            <p class="text-amber-500 tracking-widest uppercase text-[10px] font-medium">Вхід до акаунту</p>
+            <h2 class="text-3xl font-serif tracking-wide text-stone-100">Вхід</h2>
+            <div class="h-[1px] w-12 bg-amber-500/30 mx-auto mt-3"></div>
+        </div>
+
+        <form method="POST" class="space-y-6">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-widest text-stone-400 font-medium block">Ім'я користувача</label>
+                <input type="text" name="username" required autocomplete="off" placeholder="Придумайте нікнейм"
+                       class="w-full bg-stone-900 border border-stone-800/80 rounded px-4 py-3 text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500/80 text-sm transition shadow-inner">
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-widest text-stone-400 font-medium block">Пароль</label>
+                <input type="password" name="password" required placeholder="Надійний пароль"
+                       class="w-full bg-stone-900 border border-stone-800/80 rounded px-4 py-3 text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500/80 text-sm transition shadow-inner">
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-amber-500 text-stone-950 font-semibold tracking-wider uppercase text-xs py-4 rounded hover:bg-amber-400 transition shadow-lg shadow-amber-500/5 cursor-pointer">
+                Вхід до акаунту
+            </button>
+        </form>
+
+        <div class="text-center text-xs tracking-wide text-stone-400 pt-4 border-t border-stone-900/60">
+            Вже маєте особистий кабінет? 
+            <a href="{{ url_for('login') }}" class="text-amber-400 hover:text-amber-300 transition underline underline-offset-4 decoration-amber-500/20">Увійти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

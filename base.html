@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk" class="h-full bg-stone-900 text-stone-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Restaurant</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts (Элегантный Serif для заголовков, чистый Sans для текста) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', serif; }
+    </style>
+</head>
+<body class="flex flex-col min-h-full selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Навигация -->
+    <nav class="border-b border-stone-800 bg-stone-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-8">
+                    <a href="{{ url_for('index') }}" class="text-2xl font-serif tracking-widest text-amber-400 font-semibold uppercase">
+                        Ambiance
+                    </a>
+                    {% if session.get('username') %}
+                    <div class="hidden md:flex items-center gap-6 text-sm tracking-wider uppercase text-stone-400">
+                        <a href="{{ url_for('index') }}" class="hover:text-amber-400 transition">Меню</a>
+                        <a href="{{ url_for('book') }}" class="hover:text-amber-400 transition">Бронювання</a>
+                        <a href="{{ url_for('cart') }}" class="hover:text-amber-400 transition flex items-center gap-1">
+                            Кошик 
+                            {% if session.get('cart') %}
+                            <span class="bg-amber-500 text-stone-950 text-xs px-2 py-0.5 rounded-full font-bold">{{ session['cart']|length }}</span>
+                            {% endif %}
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="flex items-center gap-4 text-sm tracking-wider uppercase">
+                    {% if session.get('username') %}
+                        {% if session.get('is_admin') %}
+                            <a href="{{ url_for('admin_panel') }}" class="text-amber-500 border border-amber-500/30 px-3 py-1.5 rounded hover:bg-amber-500 hover:text-stone-950 transition text-xs">Admin Panel</a>
+                        {% endif %}
+                        <span class="text-stone-500 hidden sm:inline">|</span>
+                        <span class="text-stone-300 italic lowercase">@{{ session['username'] }}</span>
+                        <a href="{{ url_for('logout') }}" class="text-stone-400 hover:text-rose-400 transition">Вихід</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="text-stone-300 hover:text-amber-400 transition">Вхід</a>
+                        <a href="{{ url_for('register') }}" class="bg-amber-500 text-stone-950 px-4 py-2 rounded font-medium hover:bg-amber-400 transition">Реєстрація</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Уведомления -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="max-w-md mx-auto mt-4 px-4 w-full absolute left-1/2 -translate-x-1/2 z-50">
+          {% for message in messages %}
+            <div class="bg-stone-800 border-l-2 border-amber-500 text-stone-200 p-4 rounded shadow-xl flex justify-between items-start text-sm animate-fade-in animate-duration-300">
+              <p>{{ message }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Основной контент -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Футер -->
+    <footer class="border-t border-stone-800 bg-stone-950 py-8 text-center text-xs tracking-widest text-stone-600 uppercase">
+        <p>&copy; 2026 Ambiance Restaurant. Плекаємо смак.</p>
+    </footer>
+
+</body>
+</html>
